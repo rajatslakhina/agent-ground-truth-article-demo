@@ -1,0 +1,23 @@
+{
+  "projectSDK": "27.2",
+  "sdkMatch": "sameMajor",
+  "reviewWindowDays": 180,
+  "sources": [
+    { "id": "adr-0004", "kind": "decisionRecord",
+      "title": "All networking goes through APIClient",
+      "location": "docs/adr/0004-api-client.md",
+      "owner": "platform-team", "lastReviewed": "2026-09-14" },
+    { "id": "runbook-release", "kind": "runbook",
+      "title": "Cutting a release build",
+      "location": "docs/runbooks/release.md",
+      "owner": "release-captain", "lastReviewed": "2026-03-02" },
+    { "id": "apple-navigationstack-26", "kind": "appleDocs",
+      "title": "NavigationStack (iOS 26 SDK)",
+      "location": "https://developer.apple.com/documentation/swiftui/navigationstack",
+      "sdk": "26.4" },
+    { "id": "apple-xcode-27-2-notes", "kind": "appleDocs",
+      "title": "Xcode 27.2 release notes",
+      "location": "https://developer.apple.com/documentation/xcode-release-notes",
+      "sdk": "27.2" }
+  ]
+}

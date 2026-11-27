@@ -1,0 +1,95 @@
+Verification for agent-ground-truth-article-demo
+Date (UTC): 2026-11-27 10:44
+Machine: macOS 27.2.1, arm64
+Xcode 27.2 Build version 27B52 
+swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+
+$ rm -rf .build && swift build -Xswiftc -warnings-as-errors
+Build complete! (12.03 secs)
+exit: 0
+
+$ swift test
+Test run with 35 tests in 3 suites passed after 0.010 seconds.
+exit: 0
+
+Simulator (created for this run with xcrun simctl create):
+  name: GT-Article-1127b
+  udid: 2C27475C-420C-4209-8075-F78288170F29
+  device type: com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro
+  runtime: com.apple.CoreSimulator.SimRuntime.iOS-27-2
+
+$ rm -rf build && SIM_UDID=2C27475C-420C-4209-8075-F78288170F29 bash Scripts/simulator-screenshots.sh
+** BUILD SUCCEEDED **
+com.rajatlakhina.GroundTruthDemo: 37699
+Wrote screenshot to: /private/tmp/agent-ground-truth-article-demo/Demo/Screenshots/report.png
+com.rajatlakhina.GroundTruthDemo: 37821
+Wrote screenshot to: /private/tmp/agent-ground-truth-article-demo/Demo/Screenshots/registry.png
+com.rajatlakhina.GroundTruthDemo: 38201
+Wrote screenshot to: /private/tmp/agent-ground-truth-article-demo/Demo/Screenshots/followups.png
+exit: 0
+Each launch was followed by a check that the app process was still running (the script exits non-zero otherwise).
+Screenshots written:
+followups.png
+registry.png
+report.png
+
+=== README test snippet ===
+Setup:
+$ cp docs/ground-truth.json /tmp/gt-registry.json
+$ printf 'CLAIM: Network calls go through APIClient. [source: adr-0004]\n' > /tmp/gt-grounded.md
+README Swift snippet copied verbatim to Tests/GroundTruthTests/ReadmeSnippet.swift in the scratch copy /tmp/gtsnip.
+
+--- Swift snippet ---
+$ swift test --filter agentAnswerIsGrounded
+Test agentAnswerIsGrounded() skipped.
+Test run with 1 test in 0 suites passed after 0.001 seconds.
+exit: 0
+
+$ AGENT_ANSWER=$PWD/docs/sample-agent-answer.md GROUND_TRUTH_REGISTRY=/tmp/gt-registry.json swift test --filter agentAnswerIsGrounded
+Test agentAnswerIsGrounded() started.
+Test agentAnswerIsGrounded() recorded an issue at ReadmeSnippet.swift:19:21: Issue recorded
+Test agentAnswerIsGrounded() recorded an issue at ReadmeSnippet.swift:19:21: Issue recorded
+Test agentAnswerIsGrounded() recorded an issue at ReadmeSnippet.swift:19:21: Issue recorded
+Test agentAnswerIsGrounded() recorded an issue at ReadmeSnippet.swift:19:21: Issue recorded
+Test agentAnswerIsGrounded() recorded an issue at ReadmeSnippet.swift:21:5: Expectation failed: report.passes
+Test agentAnswerIsGrounded() failed after 0.039 seconds with 5 issues.
+Test run with 1 test in 0 suites failed after 0.039 seconds with 5 issues.
+exit: 1
+
+$ AGENT_ANSWER=$PWD/missing.md GROUND_TRUTH_REGISTRY=/tmp/gt-registry.json swift test --filter agentAnswerIsGrounded
+Test agentAnswerIsGrounded() started.
+Test agentAnswerIsGrounded() recorded an issue at ReadmeSnippet.swift:10:2: Caught error: Error Domain=NSCocoaErrorDomain Code=260 "The file “missing.md” couldn’t be opened because there is no such file."
+Test agentAnswerIsGrounded() failed after 0.011 seconds with 1 issue.
+Test run with 1 test in 0 suites failed after 0.011 seconds with 1 issue.
+exit: 1
+
+$ AGENT_ANSWER=/tmp/gt-grounded.md GROUND_TRUTH_REGISTRY=/tmp/gt-registry.json swift test --filter agentAnswerIsGrounded
+Test agentAnswerIsGrounded() started.
+Test agentAnswerIsGrounded() passed after 0.010 seconds.
+Test run with 1 test in 0 suites passed after 0.010 seconds.
+exit: 0
+
+--- Shell snippet (README lines copied verbatim to /tmp/gt-readme-shell.sh) ---
+Setup: git init in the scratch copy, commit, and push main to a local bare repo /tmp/gt-origin.git registered as origin.
+
+$ cp docs/sample-agent-answer.md agent-answer.md && bash /tmp/gt-readme-shell.sh
+Test agentAnswerIsGrounded() started.
+Test agentAnswerIsGrounded() recorded an issue at ReadmeSnippet.swift:19:21: Issue recorded
+Test agentAnswerIsGrounded() recorded an issue at ReadmeSnippet.swift:19:21: Issue recorded
+Test agentAnswerIsGrounded() recorded an issue at ReadmeSnippet.swift:19:21: Issue recorded
+Test agentAnswerIsGrounded() recorded an issue at ReadmeSnippet.swift:19:21: Issue recorded
+Test agentAnswerIsGrounded() recorded an issue at ReadmeSnippet.swift:21:5: Expectation failed: report.passes
+Test agentAnswerIsGrounded() failed after 0.014 seconds with 5 issues.
+Test run with 1 test in 0 suites failed after 0.014 seconds with 5 issues.
+exit: 1
+
+$ cp /tmp/gt-grounded.md agent-answer.md && bash /tmp/gt-readme-shell.sh
+Test agentAnswerIsGrounded() started.
+Test agentAnswerIsGrounded() passed after 0.003 seconds.
+Test run with 1 test in 0 suites passed after 0.003 seconds.
+exit: 0
+
+$ sed -i '' 's/func agentAnswerIsGrounded/func renamedByAgent/' Tests/GroundTruthTests/ReadmeSnippet.swift && bash /tmp/gt-readme-shell.sh
+warning: No matching test cases were run
+exit: 1
+

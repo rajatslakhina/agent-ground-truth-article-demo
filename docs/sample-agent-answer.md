@@ -1,0 +1,6 @@
+- CLAIM: Network calls in the failing target must go through APIClient, not URLSession directly. [source: adr-0004]
+- CLAIM: Release builds are cut from a release/* branch after the Tuesday freeze. [source: runbook-release]
+- CLAIM: NavigationStack restores its path the same way it did last year. [source: apple-navigationstack-26]
+- CLAIM: Resetting the keychain fixes this, per an old Support Community thread. [source: discussions-thread-8841]
+- The usual fix is to delete DerivedData and rebuild.
+- UNKNOWN: Which Xcode version the new CI Mac has installed.
