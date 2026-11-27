@@ -2,7 +2,7 @@
 
 A small Swift package and iOS demo app for one rule: **every claim in an agent's answer must cite a source in the team's registry, or say `UNKNOWN`.** Anything else is treated as unverified.
 
-Article: (added after publish)
+Article: [Apple Shut Its Support Forum. Make Your Coding Agent Show Its Sources.](https://medium.com/@er.rajatlakhina/apple-shut-its-support-forum-make-your-coding-agent-show-its-sources-48e6558d508e)
 
 ![The demo app's Gate report screen on the iOS Simulator: answer blocked, 1 grounded, 4 blocked, 1 unknown, with a verdict under each of the first five lines of the sample answer. The sixth line is cut off at the bottom, with its verdict below the fold.](Demo/Screenshots/report.png)
 
@@ -162,7 +162,7 @@ Library only: `swift build` and `swift test` (macOS 13+ / iOS 16+, Swift 6 tools
 
 ## Verification status
 
-See [docs/verification.txt](docs/verification.txt) for the exact commands and results for this version: a clean `swift build -Xswiftc -warnings-as-errors`, `swift test` (35 tests), and a build, install, launch and screenshot of the demo app on an iOS Simulator via `Scripts/simulator-screenshots.sh`. CI runs the same steps on GitHub Actions (CI-RESULT).
+See [docs/verification.txt](docs/verification.txt) for the exact commands and results for this version: a clean `swift build -Xswiftc -warnings-as-errors`, `swift test` (35 tests), and a build, install, launch and screenshot of the demo app on an iOS Simulator via `Scripts/simulator-screenshots.sh`. CI runs the same steps on GitHub Actions: the [first run](https://github.com/rajatslakhina/agent-ground-truth-article-demo/actions/runs/45986190614) passed both jobs (library build and 35 tests, and the demo built, launched and screenshotted on an iOS Simulator) with Xcode 26.3 on macos-15.
 
 ## Sources
 
